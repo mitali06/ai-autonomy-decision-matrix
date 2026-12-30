@@ -1,0 +1,36 @@
+# Enterprise AI Autonomy Decision Matrix
+
+Not every business problem needs an AI agent. This small tool helps decide when one does.
+
+Answer seven questions about a process, and it recommends a starting architecture (ordinary automation, a fixed LLM workflow or a bounded agent) and a level of human oversight. It also shows the rules it used, the evidence behind them, the risks to plan for and which changed answers would change the result.
+
+![The tool recommending a bounded agent for a support example](docs/screenshot.png)
+
+## Run it
+
+You need Python 3.10 or later. No API key is required, because the tool uses fixed rules and calls no AI model.
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## What is here
+
+| File | Contents |
+|---|---|
+| `decision_rules.py` | The questions, rules and example cases |
+| `guidance.py` | Explanations, risks and sources shown beside a result |
+| `app.py` | The Streamlit interface |
+| [METHODOLOGY.md](METHODOLOGY.md) | How the rules work, their evidence and their limits |
+| [WALKTHROUGHS.md](WALKTHROUGHS.md) | Worked hypothetical examples |
+
+After changing a rule, run `python build_docs.py` to update the two documents. To run the tests, use `pip install pytest`, then `pytest`.
+
+## Limits
+
+This is research-informed guidance for choosing a starting point. The rules are proposed assumptions that have not been validated against real systems. A result does not certify safety, compliance, production readiness or return on investment. All examples are hypothetical.
+
+## Author
+
+Mitali Kasurde. Claude, an AI assistant, helped draft the rules and build the tool.
