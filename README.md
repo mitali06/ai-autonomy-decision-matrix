@@ -2,11 +2,13 @@
 
 Not every business problem needs an AI agent. This small tool helps decide when one does.
 
+**[Try the live tool](https://ai-autonomy-matrix.streamlit.app/)**. If it has gone to sleep, click the button on the page to wake it.
+
 Answer seven questions about a process, and it recommends a starting architecture (ordinary automation, a fixed LLM workflow or a bounded agent) and a level of human oversight. It also shows the rules it used, the evidence behind them, the risks to plan for and which changed answers would change the result.
 
 ![The tool recommending a bounded agent for a support example](docs/screenshot.png)
 
-## Run it
+## Run it yourself
 
 You need Python 3.10 or later. No API key is required, because the tool uses fixed rules and calls no AI model.
 
