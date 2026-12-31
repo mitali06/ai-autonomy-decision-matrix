@@ -18,6 +18,7 @@ CSS = """<style>
 .em .tag, .ek .tag {display: inline-block; font-size: 11.5px; font-weight: 600; font-style: normal; border: 1px solid currentColor;
   border-radius: 4px; padding: 0 5px; margin: 0 4px 4px 0; white-space: nowrap}
 .Studies {color: #1E7046} .Guidance {color: #1F5F99} .Framework {color: #8A5200} .Model {color: #6B4FA0} .Regulation {color: #A03A3A}
+.em .note {font-size: 12.5px; color: #4A5867; margin-right: 6px}
 .em a {color: #1F5F99; text-decoration: underline; text-underline-offset: 2px}
 .ek {display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; font-size: 14px; line-height: 1.5}
 .ek > div {display: grid; grid-template-columns: 92px 1fr; align-items: baseline}
@@ -41,8 +42,9 @@ def link(key):
     return f'<a href="{escape(url)}" target="_blank" title="{escape(title)}">{escape(g.SHORT.get(key, key))}</a>'
 
 
-def tag(kind):
-    return f'<span class="tag {kind}">{kind}</span>'
+def tag(kind, note=""):
+    note = f'<span class="note">{note}</span> ' if note else ""
+    return f'<span class="tag {kind}">{kind}</span>{note}'
 
 
 def cells(row_cells, plain_names=False):
@@ -63,7 +65,7 @@ def matrix_html():
             '<td colspan="2" data-label="Source">Made-up cases from this tool</td></tr>']
     for row in g.MATRIX:
         rules = " ".join(f"<code>{r}</code>" for r in row["rules"])
-        evidence = "".join(map(tag, row["types"])) + "<br>" + ", ".join(map(link, row["sources"]))
+        evidence = "".join(tag(t, row.get("indirect", {}).get(t, "")) for t in row["types"]) + "<br>" + ", ".join(map(link, row["sources"]))
         rows.append(f'<tr><th>{row["criterion"]}</th>{cells(row["cells"])}'
                     f'<td data-label="Rules">{rules}</td><td data-label="Evidence">{evidence}</td></tr>')
     return (f'{CSS}<div class="em"><table><thead><tr><th>Criterion</th>{head}<th>Rules</th><th>Evidence</th></tr></thead>'

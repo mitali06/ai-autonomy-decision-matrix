@@ -133,6 +133,7 @@ def test_matrix_rules_and_sources_are_real():
     assert [row["key"] for row in g.MATRIX] == ["path", "runtime_choice", "data", "budget", "checkable", "consequence", "oversight"]
     for row in g.MATRIX:
         assert sum(span for _, span in row["cells"]) == len(ARCHITECTURES)
+        assert set(row.get("indirect", {})) <= set(row["types"])
         assert set(row["types"]) <= set(g.EVIDENCE_KEY) and set(row["sources"]) <= set(g.SOURCES)
         # Changing only this answer must switch each listed rule on or off somewhere.
         switched = set()

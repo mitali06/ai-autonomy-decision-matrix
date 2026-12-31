@@ -29,10 +29,11 @@ MATRIX = [
     {"criterion": "Dynamic planning", "key": "runtime_choice",
      "cells": [("Not needed", 1), ("Kept in code", 1), ("Required", 1)],
      "rules": ["F1", "F2", "F3"], "types": ["Studies", "Guidance"],
-     "sources": ["Kim", "Lwin", "Anthropic", "OpenAI"]},
+     "indirect": {"Studies": "partly indirect"}, "sources": ["Kim", "Lwin", "Anthropic", "OpenAI"]},
     {"criterion": "Data ambiguity", "key": "data",
      "cells": [("Structured", 1), ("Any, usually text or contradictory", 1), ("Any", 1)],
-     "rules": ["F1", "F2"], "types": ["Guidance"], "sources": ["OpenAI", "Google", "AWS economics"]},
+     "rules": ["F1", "F2"], "types": ["Guidance"], "indirect": {"Guidance": "partly indirect"},
+     "sources": ["OpenAI", "Google", "AWS economics"]},
     {"criterion": "Cost and latency", "key": "budget",
      "cells": [("Any budget", 1), ("Any budget", 1), ("Not a tight budget", 1)],
      "rules": ["V1"], "types": ["Studies", "Model"], "sources": ["Nandi", "Fu", "Schulz", "Yang"]},
@@ -40,6 +41,7 @@ MATRIX = [
      "cells": [("If results can't be checked: add review, or stop when errors are serious", 2),
                ("Must be checkable", 1)],
      "rules": ["G1", "G2", "G3", "G4"], "types": ["Studies", "Framework"],
+     "indirect": {"Studies": "indirect"},
      "sources": ["Gao", "Lwin", "Yao", "NIST"]},
     {"criterion": "Error consequences", "key": "consequence",
      "cells": [("Sets the level of human oversight for every design, and stops automation when "
@@ -76,7 +78,7 @@ EVIDENCE_KEY = {
     "Framework": "The NIST AI Risk Management Framework.",
     "Regulation": "US rules on explaining credit decisions, as one example of a legal duty.",
 }
-EVIDENCE_NOTE = "The sources informed the criteria. They don't prove the rules, which haven't been tested on real systems."
+EVIDENCE_NOTE = "Indirect means the source covers a related point, not this exact one. The sources informed the criteria. They don't prove the rules, which haven't been tested on real systems."
 
 CONTROL = [
     ("Cheap mistakes", "Monitor the results"),
