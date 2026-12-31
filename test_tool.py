@@ -13,10 +13,21 @@ HERE = Path(__file__).parent
 def test_every_result_has_explanatory_text():
     for answers in all_answers():
         r = recommend(**answers)
-        assert r["architecture"] in g.ARCHITECTURES and r["oversight"] in g.OVERSIGHT
+        assert g.sentence(r).endswith(".")
         for rule, _ in r["rules"]:
             assert all(s in g.SOURCES for s in g.EVIDENCE[rule][1])
     assert set(g.SCENARIOS) == set(CASES)
+
+
+def test_plain_questions_match_the_rules():
+    assert list(g.PLAIN) == list(QUESTIONS)
+    for key, (_, _, options) in g.PLAIN.items():
+        assert list(options) == list(QUESTIONS[key][2])
+
+
+def test_headline_counts_are_true():
+    rules = {rule for a in all_answers() for rule, _ in recommend(**a)["rules"]}
+    assert g.CREDENTIALS.startswith(f"{len(QUESTIONS)} questions · {len(rules)} decision rules")
 
 
 def test_download_text_works_for_every_answer_set():
@@ -25,28 +36,54 @@ def test_download_text_works_for_every_answer_set():
 
 
 def page(at):
-    assert not at.exception
-    return "\n".join(e.value for e in [*at.markdown, *at.info, *at.warning, *at.caption])
+    assert not at.exception and not at.code
+    return "\n".join(e.value for e in [*at.title, *at.header, *at.markdown, *at.warning, *at.caption])
 
 
-def test_app_shows_each_case():
-    at = AppTest.from_file(str(HERE / "app.py"), default_timeout=30).run()
+def click(at, label):
+    next(b for b in at.button if b.label == label).click()
+    return at.run()
+
+
+def start():
+    return AppTest.from_file(str(HERE / "app.py"), default_timeout=30).run()
+
+
+def test_home_shows_the_headline_and_every_outcome():
+    text = page(start())
+    assert g.HEADLINE in text and g.CREDENTIALS in text
+    assert "Simple automation" in text and "AI in fixed steps" in text and "AI agent with limits" in text
+
+
+def test_every_example_gives_the_result_the_rules_give():
+    at = click(start(), "See an example")
     for name, answers in CASES.items():
-        at.selectbox[0].set_value(name).run()
+        at.button_group(key="example").set_value(name).run()
         r = recommend(**answers)
         text = page(at)
-        assert f"### {r['architecture']}" in text and f"Human oversight: {r['oversight']}." in text
+        assert f"### {g.sentence(r)}" in text and f"Technical names: {r['architecture']}; {r['oversight']}" in text
 
 
-def test_app_waits_for_answers_then_flags_conflicts():
-    at = AppTest.from_file(str(HERE / "app.py"), default_timeout=30).run()
-    at.selectbox[0].set_value("My own process").run()
-    assert "Answer every question" in page(at)
+def test_answering_questions_reaches_the_right_result():
     conflicted = next(a for a in all_answers() if recommend(**a)["conflicts"])
-    for k in QUESTIONS:
-        at.radio(key=k).set_value(conflicted[k])
-    at.run()
-    assert recommend(**conflicted)["conflicts"][0] in [w.value for w in at.warning]
+    for answers in [*CASES.values(), conflicted]:
+        at = click(start(), "Try my own process")
+        for key in QUESTIONS:
+            assert g.PLAIN[key][0] in page(at)
+            at.button(key=f"{key}-{answers[key]}").click().run()
+        r = recommend(**answers)
+        assert f"### {g.sentence(r)}" in page(at)
+        assert [w.value for w in at.warning] == r["conflicts"]
+
+
+def test_changing_one_answer_returns_to_the_result():
+    answers = CASES["Support troubleshooting"]
+    at = click(start(), "Try my own process")
+    for key in QUESTIONS:
+        at.button(key=f"{key}-{answers[key]}").click().run()
+    at.button(key="change-budget").click().run()
+    at.button(key="budget-tight").click().run()
+    assert f"### {g.sentence(recommend(**{**answers, 'budget': 'tight'}))}" in page(at)
 
 
 def test_documents_match_the_rules():

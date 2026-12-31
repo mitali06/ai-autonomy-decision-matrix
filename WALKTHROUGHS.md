@@ -6,226 +6,292 @@ These are hypothetical examples of using the matrix, not measured results. They 
 
 **Scenario (hypothetical).** A lender receives pay slips, bank statements and tax forms that sometimes disagree. An officer makes the credit decision.
 
-**Start with: Fixed LLM workflow.** Code sets the order of the steps, and a language model fills in the ones that need it.
+**Start with AI in fixed steps, and have a person approve every result.**
 
-**Human oversight: Approve before action.** A person approves each result before it takes effect.
+- **AI in fixed steps** (technical name: Fixed LLM workflow). AI reads or writes, but the order of the steps is set in advance.
+- **Human oversight** (Approve before action). A person approves each result before it takes effect.
 
 | Question | Answer |
 |---|---|
-| 1. Can the steps be written down in advance? | Mostly, with known branches |
-| 2. Must the system itself choose tools or actions while it runs? | No, code or a person can choose |
-| 3. What does the input look like? | Incomplete or contradictory |
-| 4. What happens if the output or action is wrong? | Affects rights, safety, legal duties or large sums, or cannot be undone |
-| 5. How much extra cost and delay can each case absorb? | Some, if results improve |
-| 6. Do law, policy or contract require a person's review? | A person must authorize the outcome |
-| 7. Can outputs be checked, and actions logged and limited? | Yes |
+| 1. Could you write down the steps in advance? | Mostly, with a few known variations |
+| 2. Does the system need to decide for itself what to do next? | No, code or a person can decide |
+| 3. What kind of information goes in? | Information that is incomplete or contradictory |
+| 4. What happens if the result is wrong? | It affects rights, safety, legal duties or large sums, or can't be undone |
+| 5. How much extra time and money can you spend on each case? | Some, if results improve |
+| 6. Do laws, policies or contracts require a person's review? | Yes, a person must authorize the outcome |
+| 7. Can you check the results, and log and limit what the system does? | Yes |
 
-**Why**
+### Why
 
 - F2: The input or a step needs a model, but the control flow can stay in code. Test an agent only if this version falls measurably short.
 - G3: High consequence, a mandate, or costly mistakes that cannot be checked mean a person approves before anything takes effect.
 
-**Risks to plan for**
+### What to watch for
 
-- The model can return a wrong answer that reads well, so validate each output.
+- AI can return a wrong answer that reads well, so check each output.
 - Cases that fall outside the planned steps need a route to a person.
 
-**What would change this result**
+### What would change this result
 
-| If this answer changed | To | Start with | Human oversight |
-|---|---|---|---|
-| Q3 Data ambiguity | Structured fields that rules can process | Deterministic automation | Approve before action |
-| Q7 Verifiability | Not yet | Do not automate yet | Person does the work |
+**3. What kind of information goes in?**
+
+- If the answer were “Organized fields, like a spreadsheet”: Start with simple automation, and have a person approve every result.
+
+**7. Can you check the results, and log and limit what the system does?**
+
+- If the answer were “Not yet”: Don't automate this yet, and keep a person doing the work.
 
 ## Loan review: calculating ratios
 
 **Scenario (hypothetical).** The same lender calculates income and debt ratios from figures that have already been extracted.
 
-**Start with: Deterministic automation.** Code or business rules do the work. No AI model is involved.
+**Start with simple automation, and have a person approve every result.**
 
-**Human oversight: Approve before action.** A person approves each result before it takes effect.
+- **Simple automation** (technical name: Deterministic automation). Code follows set rules, with no AI.
+- **Human oversight** (Approve before action). A person approves each result before it takes effect.
 
 | Question | Answer |
 |---|---|
-| 1. Can the steps be written down in advance? | Yes, the same steps every time |
-| 2. Must the system itself choose tools or actions while it runs? | No, code or a person can choose |
-| 3. What does the input look like? | Structured fields that rules can process |
-| 4. What happens if the output or action is wrong? | Affects rights, safety, legal duties or large sums, or cannot be undone |
-| 5. How much extra cost and delay can each case absorb? | Some, if results improve |
-| 6. Do law, policy or contract require a person's review? | A person must authorize the outcome |
-| 7. Can outputs be checked, and actions logged and limited? | Yes |
+| 1. Could you write down the steps in advance? | Yes, the same steps every time |
+| 2. Does the system need to decide for itself what to do next? | No, code or a person can decide |
+| 3. What kind of information goes in? | Organized fields, like a spreadsheet |
+| 4. What happens if the result is wrong? | It affects rights, safety, legal duties or large sums, or can't be undone |
+| 5. How much extra time and money can you spend on each case? | Some, if results improve |
+| 6. Do laws, policies or contracts require a person's review? | Yes, a person must authorize the outcome |
+| 7. Can you check the results, and log and limit what the system does? | Yes |
 
-**Why**
+### Why
 
 - F1: Known steps on structured data can be written as ordinary code.
 - G3: High consequence, a mandate, or costly mistakes that cannot be checked mean a person approves before anything takes effect.
 
-**Risks to plan for**
+### What to watch for
 
 - Inputs that change format or break an assumption can fail, or pass through wrongly.
 - Rules need an owner who updates them when policy changes.
 
-**What would change this result**
+### What would change this result
 
-| If this answer changed | To | Start with | Human oversight |
-|---|---|---|---|
-| Q1 Workflow variability | No, the next step depends on what the last one finds | Fixed LLM workflow | Approve before action |
-| Q2 Dynamic planning | Yes, based on intermediate results | Fixed LLM workflow | Approve before action |
-| Q3 Data ambiguity | Free text or documents with a consistent meaning | Fixed LLM workflow | Approve before action |
-| Q3 Data ambiguity | Incomplete or contradictory | Fixed LLM workflow | Approve before action |
-| Q7 Verifiability | Not yet | Do not automate yet | Person does the work |
+**1. Could you write down the steps in advance?**
+
+- If the answer were “No, each step depends on what the last one finds”: Start with AI in fixed steps, and have a person approve every result.
+
+**2. Does the system need to decide for itself what to do next?**
+
+- If the answer were “Yes, based on what it finds along the way”: Start with AI in fixed steps, and have a person approve every result.
+
+**3. What kind of information goes in?**
+
+- If the answer were “Text or documents with a consistent meaning”: Start with AI in fixed steps, and have a person approve every result.
+- If the answer were “Information that is incomplete or contradictory”: Start with AI in fixed steps, and have a person approve every result.
+
+**7. Can you check the results, and log and limit what the system does?**
+
+- If the answer were “Not yet”: Don't automate this yet, and keep a person doing the work.
 
 ## Requirements extraction
 
 **Scenario (hypothetical).** A team turns long specifications into a structured list of requirements. The wording varies, but the steps do not.
 
-**Start with: Fixed LLM workflow.** Code sets the order of the steps, and a language model fills in the ones that need it.
+**Start with AI in fixed steps, and have a person review unusual cases.**
 
-**Human oversight: Review exceptions and a sample.** A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
+- **AI in fixed steps** (technical name: Fixed LLM workflow). AI reads or writes, but the order of the steps is set in advance.
+- **Human oversight** (Review exceptions and a sample). A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
 
 | Question | Answer |
 |---|---|
-| 1. Can the steps be written down in advance? | Mostly, with known branches |
-| 2. Must the system itself choose tools or actions while it runs? | No, code or a person can choose |
-| 3. What does the input look like? | Free text or documents with a consistent meaning |
-| 4. What happens if the output or action is wrong? | Costs money or trust, but recoverable |
-| 5. How much extra cost and delay can each case absorb? | Some, if results improve |
-| 6. Do law, policy or contract require a person's review? | Unusual cases must be reviewed |
-| 7. Can outputs be checked, and actions logged and limited? | Yes |
+| 1. Could you write down the steps in advance? | Mostly, with a few known variations |
+| 2. Does the system need to decide for itself what to do next? | No, code or a person can decide |
+| 3. What kind of information goes in? | Text or documents with a consistent meaning |
+| 4. What happens if the result is wrong? | It costs money or trust, but we can recover |
+| 5. How much extra time and money can you spend on each case? | Some, if results improve |
+| 6. Do laws, policies or contracts require a person's review? | Yes, for unusual cases |
+| 7. Can you check the results, and log and limit what the system does? | Yes |
 
-**Why**
+### Why
 
 - F2: The input or a step needs a model, but the control flow can stay in code. Test an agent only if this version falls measurably short.
 - G4: Moderate consequence, a review policy or weak checks mean a person reviews exceptions and spot-checks a small sample of normal cases.
 
-**Risks to plan for**
+### What to watch for
 
-- The model can return a wrong answer that reads well, so validate each output.
+- AI can return a wrong answer that reads well, so check each output.
 - Cases that fall outside the planned steps need a route to a person.
 
-**What would change this result**
+### What would change this result
 
-| If this answer changed | To | Start with | Human oversight |
-|---|---|---|---|
-| Q3 Data ambiguity | Structured fields that rules can process | Deterministic automation | Review exceptions and a sample |
-| Q4 Error consequences | Affects rights, safety, legal duties or large sums, or cannot be undone | Fixed LLM workflow | Approve before action |
-| Q6 Human oversight | A person must authorize the outcome | Fixed LLM workflow | Approve before action |
-| Q7 Verifiability | Not yet | Fixed LLM workflow | Approve before action |
+**3. What kind of information goes in?**
+
+- If the answer were “Organized fields, like a spreadsheet”: Start with simple automation, and have a person review unusual cases.
+
+**4. What happens if the result is wrong?**
+
+- If the answer were “It affects rights, safety, legal duties or large sums, or can't be undone”: Start with AI in fixed steps, and have a person approve every result.
+
+**6. Do laws, policies or contracts require a person's review?**
+
+- If the answer were “Yes, a person must authorize the outcome”: Start with AI in fixed steps, and have a person approve every result.
+
+**7. Can you check the results, and log and limit what the system does?**
+
+- If the answer were “Not yet”: Start with AI in fixed steps, and have a person approve every result.
 
 ## Support troubleshooting
 
 **Scenario (hypothetical).** A customer reports an intermittent fault. The next useful check depends on what the last one revealed.
 
-**Start with: Bounded agent.** One agent chooses among approved tools, within limits on steps, cost and permissions.
+**Start with an AI agent that has clear limits, and have a person review unusual cases.**
 
-**Human oversight: Review exceptions and a sample.** A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
+- **AI agent with limits** (technical name: Bounded agent). AI decides what to do next, within boundaries you set.
+- **Human oversight** (Review exceptions and a sample). A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
 
 | Question | Answer |
 |---|---|
-| 1. Can the steps be written down in advance? | No, the next step depends on what the last one finds |
-| 2. Must the system itself choose tools or actions while it runs? | Yes, based on intermediate results |
-| 3. What does the input look like? | Incomplete or contradictory |
-| 4. What happens if the output or action is wrong? | Costs money or trust, but recoverable |
-| 5. How much extra cost and delay can each case absorb? | Some, if results improve |
-| 6. Do law, policy or contract require a person's review? | Unusual cases must be reviewed |
-| 7. Can outputs be checked, and actions logged and limited? | Yes |
+| 1. Could you write down the steps in advance? | No, each step depends on what the last one finds |
+| 2. Does the system need to decide for itself what to do next? | Yes, based on what it finds along the way |
+| 3. What kind of information goes in? | Information that is incomplete or contradictory |
+| 4. What happens if the result is wrong? | It costs money or trust, but we can recover |
+| 5. How much extra time and money can you spend on each case? | Some, if results improve |
+| 6. Do laws, policies or contracts require a person's review? | Yes, for unusual cases |
+| 7. Can you check the results, and log and limit what the system does? | Yes |
 
-**Why**
+### Why
 
 - F3: The path is open-ended and the system must choose its own actions.
 - G4: Moderate consequence, a review policy or weak checks mean a person reviews exceptions and spot-checks a small sample of normal cases.
 
-**Risks to plan for**
+### What to watch for
 
 - The same task can succeed once and fail the next time, so test repeated attempts.
 - Cost and delay vary by case, so cap both.
 - Each tool the agent can use is something it can misuse, so start with read-only access.
 
-**What would change this result**
+### What would change this result
 
-| If this answer changed | To | Start with | Human oversight |
-|---|---|---|---|
-| Q1 Workflow variability | Yes, the same steps every time | Fixed LLM workflow | Review exceptions and a sample |
-| Q1 Workflow variability | Mostly, with known branches | Fixed LLM workflow | Review exceptions and a sample |
-| Q2 Dynamic planning | No, code or a person can choose | Fixed LLM workflow | Review exceptions and a sample |
-| Q4 Error consequences | Affects rights, safety, legal duties or large sums, or cannot be undone | Bounded agent | Approve before action |
-| Q5 Cost and latency | Almost none | Fixed LLM workflow | Review exceptions and a sample |
-| Q6 Human oversight | A person must authorize the outcome | Bounded agent | Approve before action |
-| Q7 Verifiability | Not yet | Fixed LLM workflow | Approve before action |
+**1. Could you write down the steps in advance?**
+
+- If the answer were “Yes, the same steps every time”: Start with AI in fixed steps, and have a person review unusual cases.
+- If the answer were “Mostly, with a few known variations”: Start with AI in fixed steps, and have a person review unusual cases.
+
+**2. Does the system need to decide for itself what to do next?**
+
+- If the answer were “No, code or a person can decide”: Start with AI in fixed steps, and have a person review unusual cases.
+
+**4. What happens if the result is wrong?**
+
+- If the answer were “It affects rights, safety, legal duties or large sums, or can't be undone”: Start with an AI agent that has clear limits, and have a person approve every result.
+
+**5. How much extra time and money can you spend on each case?**
+
+- If the answer were “Almost none”: Start with AI in fixed steps, and have a person review unusual cases.
+
+**6. Do laws, policies or contracts require a person's review?**
+
+- If the answer were “Yes, a person must authorize the outcome”: Start with an AI agent that has clear limits, and have a person approve every result.
+
+**7. Can you check the results, and log and limit what the system does?**
+
+- If the answer were “Not yet”: Start with AI in fixed steps, and have a person approve every result.
 
 ## Invoice processing: reading invoices
 
 **Scenario (hypothetical).** Invoices arrive as PDFs and scans in different layouts. The supplier, order number and amounts must be read from each one, and unclear readings go to a person.
 
-**Start with: Fixed LLM workflow.** Code sets the order of the steps, and a language model fills in the ones that need it.
+**Start with AI in fixed steps, and have a person review unusual cases.**
 
-**Human oversight: Review exceptions and a sample.** A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
+- **AI in fixed steps** (technical name: Fixed LLM workflow). AI reads or writes, but the order of the steps is set in advance.
+- **Human oversight** (Review exceptions and a sample). A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
 
 | Question | Answer |
 |---|---|
-| 1. Can the steps be written down in advance? | Yes, the same steps every time |
-| 2. Must the system itself choose tools or actions while it runs? | No, code or a person can choose |
-| 3. What does the input look like? | Free text or documents with a consistent meaning |
-| 4. What happens if the output or action is wrong? | Costs money or trust, but recoverable |
-| 5. How much extra cost and delay can each case absorb? | Almost none |
-| 6. Do law, policy or contract require a person's review? | Unusual cases must be reviewed |
-| 7. Can outputs be checked, and actions logged and limited? | Yes |
+| 1. Could you write down the steps in advance? | Yes, the same steps every time |
+| 2. Does the system need to decide for itself what to do next? | No, code or a person can decide |
+| 3. What kind of information goes in? | Text or documents with a consistent meaning |
+| 4. What happens if the result is wrong? | It costs money or trust, but we can recover |
+| 5. How much extra time and money can you spend on each case? | Almost none |
+| 6. Do laws, policies or contracts require a person's review? | Yes, for unusual cases |
+| 7. Can you check the results, and log and limit what the system does? | Yes |
 
-**Why**
+### Why
 
 - F2: The input or a step needs a model, but the control flow can stay in code. Test an agent only if this version falls measurably short.
 - G4: Moderate consequence, a review policy or weak checks mean a person reviews exceptions and spot-checks a small sample of normal cases.
 
-**Risks to plan for**
+### What to watch for
 
-- The model can return a wrong answer that reads well, so validate each output.
+- AI can return a wrong answer that reads well, so check each output.
 - Cases that fall outside the planned steps need a route to a person.
 
-**What would change this result**
+### What would change this result
 
-| If this answer changed | To | Start with | Human oversight |
-|---|---|---|---|
-| Q3 Data ambiguity | Structured fields that rules can process | Deterministic automation | Review exceptions and a sample |
-| Q4 Error consequences | Affects rights, safety, legal duties or large sums, or cannot be undone | Fixed LLM workflow | Approve before action |
-| Q6 Human oversight | A person must authorize the outcome | Fixed LLM workflow | Approve before action |
-| Q7 Verifiability | Not yet | Fixed LLM workflow | Approve before action |
+**3. What kind of information goes in?**
+
+- If the answer were “Organized fields, like a spreadsheet”: Start with simple automation, and have a person review unusual cases.
+
+**4. What happens if the result is wrong?**
+
+- If the answer were “It affects rights, safety, legal duties or large sums, or can't be undone”: Start with AI in fixed steps, and have a person approve every result.
+
+**6. Do laws, policies or contracts require a person's review?**
+
+- If the answer were “Yes, a person must authorize the outcome”: Start with AI in fixed steps, and have a person approve every result.
+
+**7. Can you check the results, and log and limit what the system does?**
+
+- If the answer were “Not yet”: Start with AI in fixed steps, and have a person approve every result.
 
 ## Invoice processing: matching to orders
 
 **Scenario (hypothetical).** The same finance team compares the extracted invoice fields with purchase orders and delivery receipts. A person reviews mismatches.
 
-**Start with: Deterministic automation.** Code or business rules do the work. No AI model is involved.
+**Start with simple automation, and have a person review unusual cases.**
 
-**Human oversight: Review exceptions and a sample.** A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
+- **Simple automation** (technical name: Deterministic automation). Code follows set rules, with no AI.
+- **Human oversight** (Review exceptions and a sample). A person handles unusual, uncertain or failed cases, and spot-checks a small sample of the normal ones.
 
 | Question | Answer |
 |---|---|
-| 1. Can the steps be written down in advance? | Yes, the same steps every time |
-| 2. Must the system itself choose tools or actions while it runs? | No, code or a person can choose |
-| 3. What does the input look like? | Structured fields that rules can process |
-| 4. What happens if the output or action is wrong? | Costs money or trust, but recoverable |
-| 5. How much extra cost and delay can each case absorb? | Almost none |
-| 6. Do law, policy or contract require a person's review? | Unusual cases must be reviewed |
-| 7. Can outputs be checked, and actions logged and limited? | Yes |
+| 1. Could you write down the steps in advance? | Yes, the same steps every time |
+| 2. Does the system need to decide for itself what to do next? | No, code or a person can decide |
+| 3. What kind of information goes in? | Organized fields, like a spreadsheet |
+| 4. What happens if the result is wrong? | It costs money or trust, but we can recover |
+| 5. How much extra time and money can you spend on each case? | Almost none |
+| 6. Do laws, policies or contracts require a person's review? | Yes, for unusual cases |
+| 7. Can you check the results, and log and limit what the system does? | Yes |
 
-**Why**
+### Why
 
 - F1: Known steps on structured data can be written as ordinary code.
 - G4: Moderate consequence, a review policy or weak checks mean a person reviews exceptions and spot-checks a small sample of normal cases.
 
-**Risks to plan for**
+### What to watch for
 
 - Inputs that change format or break an assumption can fail, or pass through wrongly.
 - Rules need an owner who updates them when policy changes.
 
-**What would change this result**
+### What would change this result
 
-| If this answer changed | To | Start with | Human oversight |
-|---|---|---|---|
-| Q1 Workflow variability | No, the next step depends on what the last one finds | Fixed LLM workflow | Review exceptions and a sample |
-| Q2 Dynamic planning | Yes, based on intermediate results | Fixed LLM workflow | Review exceptions and a sample |
-| Q3 Data ambiguity | Free text or documents with a consistent meaning | Fixed LLM workflow | Review exceptions and a sample |
-| Q3 Data ambiguity | Incomplete or contradictory | Fixed LLM workflow | Review exceptions and a sample |
-| Q4 Error consequences | Affects rights, safety, legal duties or large sums, or cannot be undone | Deterministic automation | Approve before action |
-| Q6 Human oversight | A person must authorize the outcome | Deterministic automation | Approve before action |
-| Q7 Verifiability | Not yet | Deterministic automation | Approve before action |
+**1. Could you write down the steps in advance?**
+
+- If the answer were “No, each step depends on what the last one finds”: Start with AI in fixed steps, and have a person review unusual cases.
+
+**2. Does the system need to decide for itself what to do next?**
+
+- If the answer were “Yes, based on what it finds along the way”: Start with AI in fixed steps, and have a person review unusual cases.
+
+**3. What kind of information goes in?**
+
+- If the answer were “Text or documents with a consistent meaning”: Start with AI in fixed steps, and have a person review unusual cases.
+- If the answer were “Information that is incomplete or contradictory”: Start with AI in fixed steps, and have a person review unusual cases.
+
+**4. What happens if the result is wrong?**
+
+- If the answer were “It affects rights, safety, legal duties or large sums, or can't be undone”: Start with simple automation, and have a person approve every result.
+
+**6. Do laws, policies or contracts require a person's review?**
+
+- If the answer were “Yes, a person must authorize the outcome”: Start with simple automation, and have a person approve every result.
+
+**7. Can you check the results, and log and limit what the system does?**
+
+- If the answer were “Not yet”: Start with simple automation, and have a person approve every result.

@@ -1,12 +1,14 @@
 # Enterprise AI Autonomy Decision Matrix
 
+**Give AI as much autonomy as the value justifies and the risk allows.**
+
 Not every business problem needs an AI agent. This small tool helps decide when one does.
 
 **[Try the live tool](https://ai-autonomy-matrix.streamlit.app/)**. If it has gone to sleep, click the button on the page to wake it.
 
 Answer seven questions about a process, and it recommends a starting architecture (ordinary automation, a fixed LLM workflow or a bounded agent) and a level of human oversight. It also shows the rules it used, the evidence behind them, the risks to plan for and which changed answers would change the result.
 
-![The tool recommending a bounded agent for a support example](docs/screenshot.png)
+![The opening screen of the tool](docs/screenshot.png)
 
 ## Run it yourself
 
@@ -22,7 +24,7 @@ streamlit run app.py
 | File | Contents |
 |---|---|
 | `decision_rules.py` | The questions, rules and example cases |
-| `guidance.py` | Explanations, risks and sources shown beside a result |
+| `guidance.py` | All the wording in the app, including plain-language questions, risks and sources |
 | `app.py` | The Streamlit interface |
 | [METHODOLOGY.md](METHODOLOGY.md) | How the rules work, their evidence and their limits |
 | [WALKTHROUGHS.md](WALKTHROUGHS.md) | Worked hypothetical examples |
