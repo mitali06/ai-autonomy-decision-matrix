@@ -10,10 +10,12 @@ import streamlit as st
 
 import decision_rules
 import guidance as g
+import matrix_view
 
 # Streamlit Community Cloud can keep old copies of these files in memory after an update.
 importlib.reload(decision_rules)
 importlib.reload(g)
+importlib.reload(matrix_view)
 from decision_rules import ARCHITECTURES, CASES, QUESTIONS, recommend  # noqa: E402
 
 st.set_page_config(page_title="AI Autonomy Decision Matrix", page_icon=":material/account_tree:")
@@ -158,19 +160,14 @@ def matrix():
         st.button("Back to the result", type="tertiary", icon=":material/arrow_back:",
                   on_click=go, args=(state.before_matrix,))
     st.header("The decision matrix")
-    names = [g.ARCHITECTURES[a]["name"] for a in ARCHITECTURES]
-    table = ["| | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
-    table += [f"| **{label}** | " + " | ".join(cells) + " |" for label, cells in g.MATRIX.items()]
-    # Wide screens show the table and phones show one card per approach.
-    st.html("<style>@media (max-width: 640px) {.st-key-matrix-table {display: none}}"
-            "@media (min-width: 641px) {.st-key-matrix-cards {display: none}}</style>")
-    with st.container(key="matrix-table"):
-        st.markdown("\n".join(table))
-    with st.container(key="matrix-cards"):
-        for n, name in enumerate(names):
-            with st.container(border=True):
-                st.markdown(f"#### {name}")
-                st.markdown("\n\n".join(f"**{label}**  \n{cells[n]}" for label, cells in g.MATRIX.items()))
+    st.markdown(g.MATRIX_INTRO)
+    st.html(matrix_view.matrix_html())
+    st.markdown("#### What the rule codes mean")
+    st.html(matrix_view.rules_key_html())
+    st.caption(g.RULE_GROUPS)
+    st.markdown("#### What the evidence tags mean")
+    st.html(matrix_view.evidence_key_html())
+    st.caption(g.EVIDENCE_NOTE)
     st.subheader("How much human control?")
     for column, (mistakes, control) in zip(st.columns(len(g.CONTROL)), g.CONTROL):
         with column.container(border=True, height="stretch"):

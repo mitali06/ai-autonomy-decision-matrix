@@ -5,6 +5,7 @@ from streamlit.testing.v1 import AppTest
 
 import guidance as g
 from build_docs import methodology, walkthroughs
+from matrix_view import matrix_html
 from decision_rules import ARCHITECTURES, CASES, QUESTIONS, all_answers, recommend
 
 HERE = Path(__file__).parent
@@ -95,16 +96,21 @@ def test_matrix_page_matches_the_rules():
     """Each claim in the summary table and the control cards, checked over every answer set."""
     results = [(a, recommend(**a)) for a in all_answers()]
     names = list(ARCHITECTURES)
-    assert [recommend(**CASES[c])["architecture"] for c in g.MATRIX_CASES] == names
     simple, fixed, agent = ([a for a, r in results if r["architecture"] == n] for n in names)
     stop = "Do not automate yet"
+    assert [recommend(**CASES[case])["architecture"] for _, case in g.MATRIX_EXAMPLES] == names
 
-    assert all(a["path"] != "open" and a["data"] == "structured" for a in simple)
-    assert all(a["path"] == "open" and a["runtime_choice"] == "yes" for a in agent)
-    assert all(a["runtime_choice"] == "no" for a in simple)
-    assert g.MATRIX["Works on a tight budget"] == tuple(
-        "Yes" if any(a["budget"] == "tight" for a in group) else "No" for group in (simple, fixed, agent))
-    assert not any(a["checkable"] == "no" for a in agent)
+    def seen(group, key):
+        return {a[key] for a in group}
+
+    everything = {key: set(options) for key, (_, _, options) in QUESTIONS.items()}
+    assert seen(simple, "path") == {"fixed", "branches"} and seen(agent, "path") == {"open"}
+    assert seen(simple, "runtime_choice") == {"no"} and seen(agent, "runtime_choice") == {"yes"}
+    assert seen(simple, "data") == {"structured"}
+    assert seen(fixed, "data") == seen(agent, "data") == everything["data"]
+    assert seen(simple, "budget") == seen(fixed, "budget") == everything["budget"]
+    assert seen(agent, "budget") == {"moderate", "flexible"}
+    assert seen(simple, "checkable") == seen(fixed, "checkable") == {"yes", "no"} and seen(agent, "checkable") == {"yes"}
     for a, r in results:
         if a["checkable"] == "no":
             assert (r["architecture"] == stop) == (a["consequence"] == "high")
@@ -121,12 +127,28 @@ def test_matrix_page_matches_the_rules():
     assert control("high", "no") == {stop}
 
 
+def test_matrix_rules_and_sources_are_real():
+    fired = {tuple(a.values()): {rule for rule, _ in recommend(**a)["rules"]} for a in all_answers()}
+    assert set(g.RULE_KEY) == set().union(*fired.values())
+    assert [row["key"] for row in g.MATRIX] == ["path", "runtime_choice", "data", "budget", "checkable", "consequence", "oversight"]
+    for row in g.MATRIX:
+        assert sum(span for _, span in row["cells"]) == len(ARCHITECTURES)
+        assert set(row["types"]) <= set(g.EVIDENCE_KEY) and set(row["sources"]) <= set(g.SOURCES)
+        # Changing only this answer must switch each listed rule on or off somewhere.
+        switched = set()
+        for a in all_answers():
+            for option in QUESTIONS[row["key"]][2]:
+                switched |= fired[tuple(a.values())] ^ fired[tuple({**a, row["key"]: option}.values())]
+        assert set(row["rules"]) <= switched
+
+
 def test_matrix_opens_and_returns_to_the_same_example():
     at = click(start(), "See an example")
     name = "Support troubleshooting"
     at.button_group(key="example").set_value(name).run()
     click(at, "View the decision matrix")
-    text = page(at)
-    assert all(label in text for label in g.MATRIX) and g.CONTROL_NOTE in text
+    assert g.MATRIX_INTRO in page(at) and g.CONTROL_NOTE in page(at)
+    html = matrix_html()
+    assert all(row["criterion"] in html for row in g.MATRIX)
     click(at, "Back to the result")
     assert g.sentence(recommend(**CASES[name])) in page(at)

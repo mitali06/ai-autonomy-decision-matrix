@@ -26,6 +26,7 @@ streamlit run app.py
 | `decision_rules.py` | The questions, rules and example cases |
 | `guidance.py` | All the wording in the app, including plain-language questions, risks and sources |
 | `app.py` | The Streamlit interface |
+| `matrix_view.py` | The layout of the evidence matrix |
 | [METHODOLOGY.md](METHODOLOGY.md) | How the rules work, their evidence and their limits |
 | [WALKTHROUGHS.md](WALKTHROUGHS.md) | Worked hypothetical examples |
 

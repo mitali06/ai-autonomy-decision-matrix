@@ -18,21 +18,66 @@ ABOUT = (
     "before you build, to find the simplest approach that fits a business process and decide where a "
     "person should stay in control.")
 
-# The matrix page: a plain summary of decision_rules.py. test_tool.py checks it against the rules.
-# Columns follow the order of ARCHITECTURES in decision_rules.py.
-MATRIX = {
-    "Best when": ("Steps are known and data is structured",
-                  "AI must read or write, but the steps can be set",
-                  "Each step depends on what the last one found"),
-    "Example": ("Matching invoices to orders", "Reading scanned invoices", "Troubleshooting a customer's fault"),
-    "Who picks the next step": ("Code or a person", "Code or a person", "AI, within limits"),
-    "Works on a tight budget": ("Yes", "Yes", "No"),
-    "Works if results can't be checked": ("With human review, unless mistakes are serious",
-                                          "With human review, unless mistakes are serious", "No"),
+# The matrix page. Cells summarize decision_rules.py and test_tool.py checks them against it.
+# The evidence follows Table 2 of the research paper.
+# A cell is (text, how many designs it covers). Columns follow ARCHITECTURES in decision_rules.py.
+MATRIX = [
+    {"criterion": "Workflow variability", "key": "path",
+     "cells": [("Known steps", 1), ("Steps can be set in code", 1), ("Open-ended", 1)],
+     "rules": ["F1", "F2", "F3"], "types": ["Studies", "Guidance"],
+     "sources": ["Schulz", "Prucha", "Lwin", "Anthropic", "Google"]},
+    {"criterion": "Dynamic planning", "key": "runtime_choice",
+     "cells": [("Not needed", 1), ("Kept in code", 1), ("Required", 1)],
+     "rules": ["F1", "F2", "F3"], "types": ["Studies", "Guidance"],
+     "sources": ["Kim", "Lwin", "Anthropic", "OpenAI"]},
+    {"criterion": "Data ambiguity", "key": "data",
+     "cells": [("Structured", 1), ("Any, usually text or contradictory", 1), ("Any", 1)],
+     "rules": ["F1", "F2"], "types": ["Guidance"], "sources": ["OpenAI", "Google", "AWS economics"]},
+    {"criterion": "Cost and latency", "key": "budget",
+     "cells": [("Any budget", 1), ("Any budget", 1), ("Not a tight budget", 1)],
+     "rules": ["V1"], "types": ["Studies", "Model"], "sources": ["Nandi", "Fu", "Schulz", "Yang"]},
+    {"criterion": "Verifiability", "key": "checkable",
+     "cells": [("If results can't be checked: add review, or stop when errors are serious", 2),
+               ("Must be checkable", 1)],
+     "rules": ["G1", "G2", "G3", "G4"], "types": ["Studies", "Framework"],
+     "sources": ["Gao", "Lwin", "Yao", "NIST"]},
+    {"criterion": "Error consequences", "key": "consequence",
+     "cells": [("Sets the level of human oversight for every design, and stops automation when "
+                "serious errors can't be checked", 3)],
+     "rules": ["G1", "G3", "G4"], "types": ["Framework", "Guidance"],
+     "sources": ["NIST", "AWS", "AWS economics"]},
+    {"criterion": "Required review", "key": "oversight",
+     "cells": [("Law, policy or contract can raise the level of human oversight", 3)],
+     "rules": ["G3", "G4"], "types": ["Framework", "Guidance", "Regulation"],
+     "sources": ["NIST", "AWS", "Regulation B"]},
+]
+# One hypothetical case per design: (text, name in decision_rules.CASES).
+MATRIX_EXAMPLES = [
+    ("Matching invoices to orders", "Invoice processing: matching to orders"),
+    ("Reading scanned invoices", "Invoice processing: reading invoices"),
+    ("Troubleshooting a customer's fault", "Support troubleshooting"),
+]
+MATRIX_INTRO = "Seven criteria, the rules each one drives and the evidence behind it. Every source links to the original."
+RULE_KEY = {
+    "F1": "Known steps, structured data and no runtime choice: deterministic automation.",
+    "F2": "Anything between F1 and F3: fixed LLM workflow.",
+    "F3": "Open-ended path and AI must choose its actions: bounded agent.",
+    "V1": "Tight budget: an agent steps down to a fixed LLM workflow.",
+    "G1": "Serious errors that can't be checked: don't automate yet.",
+    "G2": "Actions can't be checked: an agent steps down to a fixed LLM workflow.",
+    "G3": "Serious errors, a mandate, or costly errors that can't be checked: a person approves everything.",
+    "G4": "Other costly errors, a review policy or weak checks: a person reviews exceptions and a sample.",
 }
-# The hypothetical case behind each example in the matrix, in the same order.
-MATRIX_CASES = ("Invoice processing: matching to orders", "Invoice processing: reading invoices",
-                "Support troubleshooting")
+RULE_GROUPS = "F rules judge task fit, V1 judges value for money, and G rules are risk gates that can only restrict."
+EVIDENCE_KEY = {
+    "Studies": "Experiments that compared designs or measured reliability. Some compare agents only with other agents, so they are indirect support.",
+    "Model": "A mathematical model, not field measurements.",
+    "Guidance": "Advice from AI and cloud providers, based on practice.",
+    "Framework": "The NIST AI Risk Management Framework.",
+    "Regulation": "US rules on explaining credit decisions, as one example of a legal duty.",
+}
+EVIDENCE_NOTE = "The sources informed the criteria. They don't prove the rules, which haven't been tested on real systems."
+
 CONTROL = [
     ("Cheap mistakes", "Monitor the results"),
     ("Costly mistakes", "A person reviews unusual cases and a sample"),
@@ -135,6 +180,13 @@ PLAIN = {
 }
 
 SOURCES = {
+    "AWS economics": ("AWS, Understanding Agentic AI Economics", "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/understanding.html"),
+    "Fu": ("Fu et al. (2026)", "https://arxiv.org/html/2606.05670v2"),
+    "Gao": ("Gao et al. (2025)", "https://arxiv.org/html/2505.18286v1"),
+    "Google": ("Google Cloud, Choose a Design Pattern for Your Agentic AI System (2026)", "https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system"),
+    "Kim": ("Kim et al. (2026)", "https://arxiv.org/abs/2512.08296"),
+    "Regulation B": ("Equal Credit Opportunity Act, Regulation B, 12 C.F.R. 1002.9", "https://www.law.cornell.edu/cfr/text/12/1002.9"),
+    "Yang": ("Yang and Zhu (2026)", "https://arxiv.org/html/2605.23929v1"),
     "Anthropic": ("Anthropic, Building Effective Agents (2024)", "https://www.anthropic.com/research/building-effective-agents"),
     "AWS": ("AWS, Agentic AI Lens (2026)", "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentic-ai-lens.html"),
     "Lwin": ("Lwin and Kumar (2026)", "https://arxiv.org/abs/2605.09894"),
@@ -144,6 +196,14 @@ SOURCES = {
     "Prucha": ("Průcha et al. (2025)", "https://arxiv.org/abs/2509.04198v1"),
     "Schulz": ("Schulz et al. (2026)", "https://arxiv.org/abs/2611.03853"),
     "Yao": ("Yao et al. (2024)", "https://arxiv.org/abs/2406.12045"),
+}
+
+# Short source names for the matrix. Sources not listed here use their key.
+SHORT = {
+    "AWS": "AWS Agentic AI Lens", "AWS economics": "AWS Agentic AI Economics", "Fu": "Fu 2026", "Gao": "Gao 2025",
+    "Google": "Google Cloud", "Kim": "Kim 2026", "Lwin": "Lwin & Kumar 2026", "Nandi": "Nandi 2026",
+    "Prucha": "Průcha 2025", "Regulation B": "US Regulation B", "Schulz": "Schulz 2026",
+    "Yang": "Yang & Zhu 2026", "Yao": "Yao 2024",
 }
 
 # rule id: (what the evidence says and how far it goes, [source keys])
