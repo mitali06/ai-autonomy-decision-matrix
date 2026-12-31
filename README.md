@@ -39,4 +39,4 @@ This is research-informed guidance for choosing a starting point. The rules are 
 
 ## Author
 
-Mitali Kasurde. Claude, an AI assistant, helped draft the rules and build the tool.
+Mitali Kasurde
