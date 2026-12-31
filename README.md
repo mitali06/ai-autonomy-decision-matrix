@@ -1,6 +1,6 @@
 # Enterprise AI Autonomy Decision Matrix
 
-**Give AI as much autonomy as the value justifies and the risk allows.**
+**A research-backed framework for choosing the right level of AI autonomy.**
 
 Not every business problem needs an AI agent. This small tool helps decide when one does.
 

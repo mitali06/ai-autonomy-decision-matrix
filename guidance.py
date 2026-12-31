@@ -5,10 +5,10 @@ Text is keyed by the names used there, and test_tool.py fails if a name has no t
 """
 from decision_rules import QUESTIONS, recommend
 
-HEADLINE = "Give AI as much autonomy as the value justifies and the risk allows."
+HEADLINE = "A research-backed framework for choosing the right level of AI autonomy."
 INTRO = (
-    "Answer 7 questions about a business process to see whether it calls for simple automation, an AI "
-    "workflow or an AI agent, and where people should stay in control.")
+    "I compared published studies with expert guidance on cost, reliability, risk and human oversight. "
+    "Answer 7 questions about a business process to see which AI approach fits, and why.")
 CREDENTIALS = (
     "7 questions · 8 decision rules · Informed by published research and guidance from Anthropic, "
     "OpenAI, AWS and NIST · Created by Mitali Kasurde")
