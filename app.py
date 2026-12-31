@@ -2,7 +2,7 @@
 
 Run with: streamlit run app.py
 
-Four screens, chosen by st.session_state.screen: home, question, result and example.
+Five screens, chosen by st.session_state.screen: home, question, result, example and matrix.
 """
 import importlib
 
@@ -22,12 +22,19 @@ state = st.session_state
 state.setdefault("screen", "home")
 state.setdefault("answers", {})
 state.setdefault("step", 0)
+state.setdefault("moves", 0)
 
 
 def go(screen, step=0, clear=False):
     state.screen, state.step = screen, step
+    state.moves += 1
     if clear:
         state.answers = {}
+
+
+def open_matrix():
+    state.before_matrix = state.screen
+    go("matrix")
 
 
 def answer(key, option):
@@ -51,14 +58,9 @@ def outcome_cards():
 
 
 def about():
-    st.subheader("About")
-    st.markdown("Mitali Kasurde created this tool to help teams decide how much AI a process needs before they "
-                "build anything. It applies fixed, published rules. No AI model reads your answers.")
-    with st.container(horizontal=True):
-        if g.LINKEDIN_URL:
-            st.link_button("Mitali on LinkedIn", g.LINKEDIN_URL)
-        st.link_button("See the code", g.CODE_URL)
-        st.link_button("How the rules work", f"{g.CODE_URL}/blob/main/METHODOLOGY.md")
+    st.subheader("About this tool")
+    st.markdown(g.ABOUT)
+    st.button("View the decision matrix", on_click=open_matrix)
 
 
 def show_result(answers):
@@ -138,7 +140,9 @@ def result():
 
 def example():
     st.header("See an example")
-    name = st.pills("Choose a made-up business process", list(CASES), default=list(CASES)[0], required=True, key="example")
+    name = st.pills("Choose a made-up business process", list(CASES), required=True, key="example",
+                    default=state.get("last_example", list(CASES)[0]))
+    state.last_example = name
     st.markdown(g.SCENARIOS[name])
     show_result(CASES[name])
     with st.expander("The answers behind this result"):
@@ -149,6 +153,29 @@ def example():
     about()
 
 
+def matrix():
+    if state.before_matrix != "home":
+        st.button("Back to the result", type="tertiary", icon=":material/arrow_back:",
+                  on_click=go, args=(state.before_matrix,))
+    st.header("The decision matrix")
+    names = [g.ARCHITECTURES[a]["name"] for a in ARCHITECTURES]
+    table = ["| | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+    table += [f"| **{label}** | " + " | ".join(cells) + " |" for label, cells in g.MATRIX.items()]
+    st.markdown("\n".join(table))
+    st.subheader("How much human control?")
+    for column, (mistakes, control) in zip(st.columns(len(g.CONTROL)), g.CONTROL):
+        with column.container(border=True, height="stretch"):
+            st.markdown(f"**{mistakes}**")
+            st.markdown(control)
+    st.caption(g.CONTROL_NOTE)
+    st.button("Try my own process", type="primary", on_click=go, args=("question",), kwargs={"clear": True})
+
+
 if state.screen != "home":
     st.button("Home", type="tertiary", icon=":material/home:", on_click=go, args=("home",))
-{"home": home, "question": question, "result": result, "example": example}[state.screen]()
+{"home": home, "question": question, "result": result, "example": example,
+ "matrix": matrix}[state.screen]()
+if state.moves:
+    # Open each new screen at the top. The changing number makes the script run once per move.
+    st.html(f"<script>/* {state.moves} */ document.querySelector('[data-testid=stMain]').scrollTo(0, 0)</script>",
+            unsafe_allow_javascript=True)

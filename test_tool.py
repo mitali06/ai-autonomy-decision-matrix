@@ -5,7 +5,7 @@ from streamlit.testing.v1 import AppTest
 
 import guidance as g
 from build_docs import methodology, walkthroughs
-from decision_rules import CASES, QUESTIONS, all_answers, recommend
+from decision_rules import ARCHITECTURES, CASES, QUESTIONS, all_answers, recommend
 
 HERE = Path(__file__).parent
 
@@ -89,3 +89,43 @@ def test_changing_one_answer_returns_to_the_result():
 def test_documents_match_the_rules():
     assert (HERE / "WALKTHROUGHS.md").read_text(encoding="utf-8") == walkthroughs(), "Run: python build_docs.py"
     assert (HERE / "METHODOLOGY.md").read_text(encoding="utf-8") == methodology(), "Run: python build_docs.py"
+
+
+def test_matrix_page_matches_the_rules():
+    """Each claim in the summary table and the control cards, checked over every answer set."""
+    results = [(a, recommend(**a)) for a in all_answers()]
+    names = list(ARCHITECTURES)
+    simple, fixed, agent = ([a for a, r in results if r["architecture"] == n] for n in names)
+    stop = "Do not automate yet"
+
+    assert all(a["path"] != "open" and a["data"] == "structured" for a in simple)
+    assert all(a["path"] == "open" and a["runtime_choice"] == "yes" for a in agent)
+    assert all(a["runtime_choice"] == "no" for a in simple)
+    assert g.MATRIX["Works on a tight budget"] == tuple(
+        "Yes" if any(a["budget"] == "tight" for a in group) else "No" for group in (simple, fixed, agent))
+    assert not any(a["checkable"] == "no" for a in agent)
+    for a, r in results:
+        if a["checkable"] == "no":
+            assert (r["architecture"] == stop) == (a["consequence"] == "high")
+            assert r["oversight"] != "Monitor"
+
+    def control(consequence, checkable):
+        return {r["architecture"] if r["architecture"] == stop else r["oversight"] for a, r in results
+                if a["consequence"] == consequence and a["checkable"] == checkable
+                and (consequence == "high" or a["oversight"] == "none")}
+
+    assert control("low", "yes") == {"Monitor"}
+    assert control("moderate", "yes") == {"Review exceptions and a sample"}
+    assert control("high", "yes") == {"Approve before action"}
+    assert control("high", "no") == {stop}
+
+
+def test_matrix_opens_and_returns_to_the_same_example():
+    at = click(start(), "See an example")
+    name = "Support troubleshooting"
+    at.button_group(key="example").set_value(name).run()
+    click(at, "View the decision matrix")
+    text = page(at)
+    assert all(label in text for label in g.MATRIX) and g.CONTROL_NOTE in text
+    click(at, "Back to the result")
+    assert g.sentence(recommend(**CASES[name])) in page(at)

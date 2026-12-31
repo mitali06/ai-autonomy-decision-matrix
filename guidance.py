@@ -13,9 +13,29 @@ CREDENTIALS = (
     "7 questions · 8 decision rules · Informed by published research and guidance from Anthropic, "
     "OpenAI, AWS and NIST · Created by Mitali Kasurde")
 
-APP_URL = "https://ai-autonomy-matrix.streamlit.app/"
-CODE_URL = "https://github.com/mitali06/ai-autonomy-decision-matrix"
-LINKEDIN_URL = ""  # The LinkedIn button appears once this is filled in.
+ABOUT = (
+    "AI agents can take on messy, open-ended work, but they also add cost, delay and risk. Use this tool "
+    "before you build, to find the simplest approach that fits a business process and decide where a "
+    "person should stay in control.")
+
+# The matrix page: a plain summary of decision_rules.py. test_tool.py checks it against the rules.
+# Columns follow the order of ARCHITECTURES in decision_rules.py.
+MATRIX = {
+    "Best when": ("Steps are known and data is structured",
+                  "AI must read or write, but the steps can be set",
+                  "Each step depends on what the last one found"),
+    "Who picks the next step": ("Code or a person", "Code or a person", "AI, within limits"),
+    "Works on a tight budget": ("Yes", "Yes", "No"),
+    "Works if results can't be checked": ("With human review, unless mistakes are serious",
+                                          "With human review, unless mistakes are serious", "No"),
+}
+CONTROL = [
+    ("Cheap mistakes", "Monitor the results"),
+    ("Costly mistakes", "A person reviews unusual cases and a sample"),
+    ("Serious mistakes", "A person approves everything"),
+    ("Serious and can't be checked", "Don't automate yet"),
+]
+CONTROL_NOTE = "The first two assume results can be checked and no policy requires more review."
 
 DISCLAIMER = (
     "This is research-informed guidance for choosing a starting point. The rules are proposed "
