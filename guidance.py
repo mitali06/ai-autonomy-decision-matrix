@@ -8,7 +8,7 @@ from decision_rules import QUESTIONS, recommend
 HEADLINE = "A research-backed framework for choosing the right level of AI autonomy."
 INTRO = (
     "I compared published studies with expert guidance on cost, reliability, risk and human oversight. "
-    "Answer 7 questions about a business process to see which AI approach fits, and why.")
+    "Answer 7 questions about a business process to see which approach fits, and why.")
 CREDENTIALS = (
     "7 questions · 8 decision rules · Informed by published research and guidance from Anthropic, "
     "OpenAI, AWS and NIST · Created by Mitali Kasurde")
