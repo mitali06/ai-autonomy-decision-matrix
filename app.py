@@ -4,10 +4,17 @@ Run with: streamlit run app.py
 
 Four screens, chosen by st.session_state.screen: home, question, result and example.
 """
+import importlib
+
 import streamlit as st
 
+import decision_rules
 import guidance as g
-from decision_rules import ARCHITECTURES, CASES, QUESTIONS, recommend
+
+# Streamlit Community Cloud can keep old copies of these files in memory after an update.
+importlib.reload(decision_rules)
+importlib.reload(g)
+from decision_rules import ARCHITECTURES, CASES, QUESTIONS, recommend  # noqa: E402
 
 st.set_page_config(page_title="AI Autonomy Decision Matrix", page_icon=":material/account_tree:")
 KEYS = list(QUESTIONS)
