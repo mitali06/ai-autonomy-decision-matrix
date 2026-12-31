@@ -1,0 +1,94 @@
+/* Look of the app. Colors and fonts are also set in .streamlit/config.toml.
+   Containers named with key="x" in app.py appear here as .st-key-x. */
+
+/* Page */
+[data-testid="stMainBlockContainer"] {max-width: 1184px; padding: 4.5rem clamp(16px, 4vw, 48px) 5rem}
+[data-testid="stHeaderActionElements"] {display: none}
+h1, h2, h3, h4 {text-wrap: balance}
+[data-testid="stMain"] h1 {font-size: clamp(32px, 4.4vw, 50px); line-height: 1.12; letter-spacing: -.005em; max-width: 19em}
+[data-testid="stMain"] h2 {font-size: clamp(27px, 3.2vw, 38px); line-height: 1.2}
+[data-testid="stMain"] h3 {font-size: clamp(23px, 2.4vw, 28px); line-height: 1.25}
+[data-testid="stMain"] h4 {font-size: 22px; line-height: 1.25}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] :is(p, li) {max-width: 46em; text-wrap: pretty}
+[data-testid="stCaptionContainer"] {color: #50565D; opacity: 1}
+[data-testid="stCaptionContainer"] p {color: inherit}
+[data-testid="stMain"] button {min-height: 44px}
+[data-testid="stMain"] button:focus-visible, [data-testid="stMain"] a:focus-visible {outline: 3px solid #2B6FFF; outline-offset: 2px}
+
+[data-testid="stMain"] [data-testid="stButtonGroup"] button {border-radius: 4px}
+
+/* Sections separated by rules */
+.st-key-about {border-top: 1px solid #CFD3D6; padding-top: 28px; margin-top: 20px}
+.st-key-intro {padding-bottom: 20px}
+
+/* Columns split by thin lines: the three approaches, the result and the human control levels */
+:is(.st-key-outcomes, .st-key-control, .st-key-result) {border-top: 2px solid #14161A}
+:is(.st-key-outcomes, .st-key-control) {border-bottom: 1px solid #CFD3D6}
+.st-key-result {padding-top: 20px}
+:is(.st-key-outcomes, .st-key-control, .st-key-parts) [data-testid="stHorizontalBlock"] {gap: 0; align-items: stretch}
+:is(.st-key-outcomes, .st-key-control, .st-key-parts) [data-testid="stColumn"] {padding: 20px 20px 22px; border-left: 1px solid #CFD3D6}
+:is(.st-key-outcomes, .st-key-control, .st-key-parts) [data-testid="stColumn"]:first-child {padding-left: 0; border-left: 0}
+.st-key-parts {border-top: 1px solid #CFD3D6; border-bottom: 1px solid #CFD3D6}
+.label {display: inline-block; background: #0B5D63; color: #FFF; font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 3px}
+
+/* Question screen: a teal band across the full width */
+.st-key-band {border-image: conic-gradient(#0B5D63 0 0) fill 0 / 0 / 0 100vmax; padding: 32px 0 26px; color: #FFF}
+.st-key-band :is(h2, p) {color: #FFF}
+.st-key-band [data-testid="stCaptionContainer"] p {color: #E4F0F0; font-size: 16px}
+.st-key-band h2, .st-key-result h2 {padding-top: 0}
+.steps {display: flex; gap: 5px; margin-bottom: 14px}
+.steps i {height: 5px; flex: 1; background: #4F8A8E}
+.steps i.done {background: #FFF}
+.st-key-answers {display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 8px}
+.st-key-answers > *, .st-key-answers [data-testid="stButton"], .st-key-answers [data-testid="stButton"] > div {height: 100%; width: 100%}
+.st-key-answers button {height: 100%; min-height: 68px; justify-content: flex-start; padding: 14px 16px; background: #FFF; border: 0}
+.st-key-answers button > div {justify-content: flex-start}
+.st-key-answers button p {color: #14161A; font-size: 16px; text-align: left}
+.st-key-answers button [data-testid="stIconMaterial"] {color: #0B5D63}
+.st-key-answers button:hover {background: #D9ECEC}
+.st-key-band button[kind="tertiary"], .st-key-band button[kind="tertiary"]:hover {color: #FFF}
+.st-key-band button[kind="tertiary"] p {text-decoration: underline; text-underline-offset: 3px}
+.st-key-band :is(button:focus-visible) {outline-color: #FFF}
+
+/* Details that open on click */
+.st-key-details {gap: 0; border-top: 1px solid #CFD3D6}
+.st-key-details details {border: 0; border-bottom: 1px solid #CFD3D6; border-radius: 0}
+.st-key-details summary {padding: 14px 4px; font-weight: 600; background: none}
+.st-key-details summary p {font-weight: 600}
+.st-key-details summary:hover {color: #0B5D63; background: none}
+.st-key-details [data-testid="stExpanderDetails"] {padding: 4px 4px 20px}
+
+/* Evidence matrix: a grid on wide screens and one card per criterion on phones */
+.em table {border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.45; border-top: 2px solid #14161A}
+.em th, .em td {border: 1px solid #CFD3D6; padding: 10px; text-align: left; vertical-align: top}
+.em th {font-weight: 600}
+.em thead th {background: #0B5D63; color: #FFF; border-color: #4F8A8E}
+.em thead small {display: block; font-weight: 400; color: #E4F0F0; font-size: 12.5px}
+.em tbody th {background: #EEF4F4}
+.em .ex td {font-style: italic}
+.em code, .ek code {font: 600 13px ui-monospace, Consolas, Menlo, monospace; color: #0B5D63; background: none; padding: 0; margin-right: 6px}
+.em td[data-label="Rules"] {white-space: nowrap}
+.em .tag, .ek .tag {display: inline-block; font-size: 11.5px; font-weight: 600; font-style: normal; border: 1px solid currentColor;
+  border-radius: 3px; padding: 0 5px; margin: 0 4px 4px 0; white-space: nowrap}
+.Studies {color: #1E7046} .Guidance {color: #1F5F99} .Framework {color: #8A5200} .Model {color: #6B4FA0} .Regulation {color: #9C2F24}
+.em .note {font-size: 12.5px; color: #50565D; margin-right: 6px}
+.em a {color: #0B5D63; text-decoration: underline; text-underline-offset: 2px}
+.ek {display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; font-size: 14px; line-height: 1.5}
+.ek > div {display: grid; grid-template-columns: 92px 1fr; align-items: baseline}
+.ek > .rule {grid-template-columns: 36px 1fr}
+
+@media (max-width: 760px) {
+  .ek {grid-template-columns: 1fr}
+  .em table, .em tbody, .em tr, .em th, .em td {display: block; border: 0}
+  .em thead {display: none}
+  .em tr {border-bottom: 1px solid #CFD3D6; padding-bottom: 4px}
+  .em tbody th {background: none; padding: 18px 0 2px; font: 400 21px/1.25 "Libre Caslon Text", Georgia, serif}
+  .em td {padding: 8px 0 0; font-size: 15px}
+  .em td:last-child {padding-bottom: 14px}
+  .em td::before {content: attr(data-label); display: block; font-size: 12.5px; font-style: normal; color: #50565D}
+}
+/* Streamlit stacks columns at this width */
+@media (max-width: 640px) {
+  :is(.st-key-outcomes, .st-key-control, .st-key-parts) [data-testid="stColumn"] {padding: 16px 0 18px; border-left: 0; border-top: 1px solid #CFD3D6}
+  :is(.st-key-outcomes, .st-key-control, .st-key-parts) [data-testid="stColumn"]:first-child {border-top: 0}
+}

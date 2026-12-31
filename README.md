@@ -27,6 +27,7 @@ streamlit run app.py
 | `guidance.py` | All the wording in the app, including plain-language questions, risks and sources |
 | `app.py` | The Streamlit interface |
 | `matrix_view.py` | The layout of the evidence matrix |
+| `style.css`, `static/` | The look of the app and its two fonts, Inter and Libre Caslon Text (SIL Open Font License) |
 | [METHODOLOGY.md](METHODOLOGY.md) | How the rules work, their evidence and their limits |
 | [WALKTHROUGHS.md](WALKTHROUGHS.md) | Worked hypothetical examples |
 

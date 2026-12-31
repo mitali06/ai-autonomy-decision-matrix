@@ -62,7 +62,7 @@ def test_every_example_gives_the_result_the_rules_give():
         at.button_group(key="example").set_value(name).run()
         r = recommend(**answers)
         text = page(at)
-        assert f"### {g.sentence(r)}" in text and f"Technical names: {r['architecture']}; {r['oversight']}" in text
+        assert g.sentence(r) in text and f"Technical names: {r['architecture']}; {r['oversight']}" in text
 
 
 def test_answering_questions_reaches_the_right_result():
@@ -73,7 +73,7 @@ def test_answering_questions_reaches_the_right_result():
             assert g.PLAIN[key][0] in page(at)
             at.button(key=f"{key}-{answers[key]}").click().run()
         r = recommend(**answers)
-        assert f"### {g.sentence(r)}" in page(at)
+        assert g.sentence(r) in page(at)
         assert [w.value for w in at.warning] == r["conflicts"]
 
 
@@ -84,7 +84,7 @@ def test_changing_one_answer_returns_to_the_result():
         at.button(key=f"{key}-{answers[key]}").click().run()
     at.button(key="change-budget").click().run()
     at.button(key="budget-tight").click().run()
-    assert f"### {g.sentence(recommend(**{**answers, 'budget': 'tight'}))}" in page(at)
+    assert g.sentence(recommend(**{**answers, "budget": "tight"})) in page(at)
 
 
 def test_documents_match_the_rules():
