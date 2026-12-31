@@ -161,7 +161,16 @@ def matrix():
     names = [g.ARCHITECTURES[a]["name"] for a in ARCHITECTURES]
     table = ["| | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
     table += [f"| **{label}** | " + " | ".join(cells) + " |" for label, cells in g.MATRIX.items()]
-    st.markdown("\n".join(table))
+    # Wide screens show the table and phones show one card per approach.
+    st.html("<style>@media (max-width: 640px) {.st-key-matrix-table {display: none}}"
+            "@media (min-width: 641px) {.st-key-matrix-cards {display: none}}</style>")
+    with st.container(key="matrix-table"):
+        st.markdown("\n".join(table))
+    with st.container(key="matrix-cards"):
+        for n, name in enumerate(names):
+            with st.container(border=True):
+                st.markdown(f"#### {name}")
+                st.markdown("\n\n".join(f"**{label}**  \n{cells[n]}" for label, cells in g.MATRIX.items()))
     st.subheader("How much human control?")
     for column, (mistakes, control) in zip(st.columns(len(g.CONTROL)), g.CONTROL):
         with column.container(border=True, height="stretch"):

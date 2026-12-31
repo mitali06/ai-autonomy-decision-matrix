@@ -95,6 +95,7 @@ def test_matrix_page_matches_the_rules():
     """Each claim in the summary table and the control cards, checked over every answer set."""
     results = [(a, recommend(**a)) for a in all_answers()]
     names = list(ARCHITECTURES)
+    assert [recommend(**CASES[c])["architecture"] for c in g.MATRIX_CASES] == names
     simple, fixed, agent = ([a for a, r in results if r["architecture"] == n] for n in names)
     stop = "Do not automate yet"
 

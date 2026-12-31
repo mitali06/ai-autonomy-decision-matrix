@@ -24,11 +24,15 @@ MATRIX = {
     "Best when": ("Steps are known and data is structured",
                   "AI must read or write, but the steps can be set",
                   "Each step depends on what the last one found"),
+    "Example": ("Matching invoices to orders", "Reading scanned invoices", "Troubleshooting a customer's fault"),
     "Who picks the next step": ("Code or a person", "Code or a person", "AI, within limits"),
     "Works on a tight budget": ("Yes", "Yes", "No"),
     "Works if results can't be checked": ("With human review, unless mistakes are serious",
                                           "With human review, unless mistakes are serious", "No"),
 }
+# The hypothetical case behind each example in the matrix, in the same order.
+MATRIX_CASES = ("Invoice processing: matching to orders", "Invoice processing: reading invoices",
+                "Support troubleshooting")
 CONTROL = [
     ("Cheap mistakes", "Monitor the results"),
     ("Costly mistakes", "A person reviews unusual cases and a sample"),
